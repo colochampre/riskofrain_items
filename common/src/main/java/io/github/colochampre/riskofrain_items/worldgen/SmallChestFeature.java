@@ -10,6 +10,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -30,6 +31,11 @@ public class SmallChestFeature extends Feature<NoneFeatureConfiguration> {
     BlockState here = level.getBlockState(pos);
     // Free block, not in a fluid (air and replaceable plants have no fluid)
     if (!(here.isAir() || here.canBeReplaced()) || !here.getFluidState().isEmpty()) {
+      return false;
+    }
+    // A double plant half here would leave its other half floating
+    if (here.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+            || level.getBlockState(pos.above()).hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
       return false;
     }
     BlockPos below = pos.below();

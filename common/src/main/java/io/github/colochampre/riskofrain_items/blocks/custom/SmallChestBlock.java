@@ -84,6 +84,10 @@ public class SmallChestBlock extends BaseEntityBlock {
     if (stack.hasCustomHoverName() && level.getBlockEntity(pos) instanceof BaseContainerBlockEntity chest) {
       chest.setCustomName(stack.getHoverName());
     }
+    // A placed chest stands upright, even if the item carries a copied pose
+    if (!level.isClientSide && level.getBlockEntity(pos) instanceof SmallChestBlockEntity chest) {
+      chest.resetPlaced();
+    }
   }
 
   @Override
@@ -112,6 +116,13 @@ public class SmallChestBlock extends BaseEntityBlock {
     }
     if (chest.isSealed()) {
       ItemStack held = player.getItemInHand(hand);
+      if (hand == InteractionHand.MAIN_HAND && !SmallChestBlockEntity.isGold(held)
+              && SmallChestBlockEntity.isGold(player.getOffhandItem())) {
+        return InteractionResult.PASS;
+      }
+      if (hand == InteractionHand.OFF_HAND && !SmallChestBlockEntity.isGold(held)) {
+        return InteractionResult.PASS;
+      }
       // Anything but gold plays the insufficient funds feedback
       return chest.pay((ServerLevel) level, player, held);
     }

@@ -33,6 +33,8 @@ public final class SmallChestModel {
   private static final String[] FACES = {"down", "up", "north", "south", "west", "east"};
 
   private static SmallChestModel instance;
+  // A failed load is not retried (and logged again) until the next resource reload
+  private static boolean loadFailed;
 
   private final List<Cuboid> body = new ArrayList<>();
   private final List<Cuboid> lid = new ArrayList<>();
@@ -49,14 +51,16 @@ public final class SmallChestModel {
 
   /** The parsed model, loaded on first use after each resource reload; null if the JSON cannot be read. */
   public static SmallChestModel get() {
-    if (instance == null) {
+    if (instance == null && !loadFailed) {
       instance = load();
+      loadFailed = instance == null;
     }
     return instance;
   }
 
   static void invalidate() {
     instance = null;
+    loadFailed = false;
   }
 
   private static SmallChestModel load() {

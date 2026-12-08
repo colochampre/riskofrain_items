@@ -124,6 +124,22 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     this.tiltZ = (random.nextFloat() * 2.0F - 1.0F) * MAX_TILT;
   }
 
+  public static boolean isGold(ItemStack stack) {
+    return GOLD_VALUES.containsKey(stack.getItem());
+  }
+
+  /** Clears the pose, held-open lid and pending pop that a picked block entity copy may carry. */
+  public void resetPlaced() {
+    this.posed = false;
+    this.yaw = 0.0F;
+    this.tiltX = 0.0F;
+    this.tiltZ = 0.0F;
+    this.keepOpen = false;
+    this.popDelay = 0;
+    this.setChanged();
+    this.sync();
+  }
+
   public boolean isSealed() {
     return this.price > 0;
   }

@@ -15,6 +15,10 @@
           "name": "riskofrain_items:small_chest",
           "functions": [
             {
+              "function": "minecraft:copy_name",
+              "source": "block_entity"
+            },
+            {
               "function": "minecraft:copy_nbt",
               "source": "block_entity",
               "ops": [
