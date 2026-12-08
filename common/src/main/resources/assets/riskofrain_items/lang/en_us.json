@@ -2,7 +2,6 @@
   "creativemodetab.riskofrain_tab": "Risk of Rain",
 
   "block.riskofrain_items.small_chest": "Small Chest",
-  "block.riskofrain_items.small_chest.name": "Small Chest",
 
   "item.riskofrain_items.bustling_fungus": "Bustling Fungus",
   "item.riskofrain_items.crowbar": "Crowbar",
@@ -12,12 +11,15 @@
   "item.riskofrain_items.lens_makers_glasses": "Lens Maker's Glasses",
   "item.riskofrain_items.repulsion_armor_plate": "Repulsion Armor Plate",
   "item.riskofrain_items.rose_buckler": "§aRose Buckler",
-  "item.riskofrain_items.small_chest_item": "Small Chest",
   "item.riskofrain_items.smart_shopper": "§aSmart Shopper",
   "item.riskofrain_items.soldiers_syringe": "Soldier's Syringe",
   "item.riskofrain_items.topaz_brooch": "Topaz Brooch",
   "item.riskofrain_items.tougher_times": "Tougher Times",
   "item.riskofrain_items.ukulele": "§aUkulele",
+
+  "item.riskofrain_items.small_chest.tooltip_price": "Remaining price: %s gold",
+  "message.riskofrain_items.small_chest.price": "Remaining price: %s gold",
+  "message.riskofrain_items.small_chest.gold_only": "This chest only accepts gold. Remaining price: %s",
 
   "item.riskofrain_items.bustling_fungus.tooltip_1": "After standing still for 2 seconds:",
   "item.riskofrain_items.bustling_fungus.tooltip_2": "Heals for 5% (+2.25% per stack) of",
@@ -82,6 +84,8 @@
   "item.riskofrain_items.ukulele.tooltip_1": "...and his music was electric.",
 
   "text.autoconfig.riskofrain_items.title": "Risk of Rain Items Config",
+  "text.autoconfig.riskofrain_items.option.VANILLA_CHEST_LOOT": "Risk of Rain Items in Vanilla Chests",
+  "text.autoconfig.riskofrain_items.option.VANILLA_CHEST_LOOT.@Tooltip": "Vanilla structure chests (dungeons, temples, shipwrecks...) can hold Risk of Rain items. Turn it off to find them only in Small Chests. Applies when you join a world or run /reload.",
   "text.autoconfig.riskofrain_items.option.VANILLA_HOSTILE_MOBS_PICK_UP": "Vanilla Hostile Mobs Pick Up Items",
   "text.autoconfig.riskofrain_items.option.VANILLA_HOSTILE_MOBS_PICK_UP.@Tooltip": "Vanilla hostile mobs pick up Risk of Rain items from the ground and gain their passive effects. Carried items drop on death.",
   "text.autoconfig.riskofrain_items.option.PETS_PICK_UP": "Pets Pick Up Items",

@@ -10,6 +10,7 @@
 - **Data-pack tags.** `riskofrain_items:pickup_excluded` removes mobs from every group; `riskofrain_items:pickup_allowed` lets other-mod mobs pick up items even if they are not hostile.
 - **Config screen** (Cloth Config) through Mod Menu on Fabric and the mods list on Forge: groups, carried slots, no-despawn, and icon display.
 - **Carrier API for other mods.** Other mods can register their own carrier rules so their mobs pick up items, and a render scale for mobs whose renderer scales the model so the icons sit right above them.
+- **Small Chest.** A Risk of Rain chest found in the Overworld, half-buried and tilted, on the surface (not in oceans or rivers) and on cave floors. Pay it with gold nuggets, ingots or blocks, as with the drones (36 nuggets, 54 on Hard difficulty): the lid opens and one common (80%) or uncommon (20%) item pops out. After that it is a 27-slot chest. Break it with a pickaxe to take it with you; a chest you have not paid keeps its remaining price. It has no crafting recipe. A new setting turns off the Risk of Rain items in vanilla structure chests, so they are only found in Small Chests.
 
 ### Changed
 - **Cloth Config is now a required dependency** on both Fabric and Forge.

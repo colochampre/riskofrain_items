@@ -1,6 +1,7 @@
 package io.github.colochampre.riskofrain_items.loot;
 
 import dev.architectury.event.events.common.LootEvent;
+import io.github.colochampre.riskofrain_items.registry.RoRConfigs;
 import io.github.colochampre.riskofrain_items.utils.ItemUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -32,6 +33,10 @@ public class ModLootTables {
 
   public static void init() {
     LootEvent.MODIFY_LOOT_TABLE.register((lootDataManager, id, context, builtin) -> {
+      // Runs while the loot tables load, so the setting applies on joining a world or after /reload
+      if (!RoRConfigs.get().VANILLA_CHEST_LOOT) {
+        return;
+      }
       if (SMALL_CHEST_TABLES.contains(id)) {
         context.addPool(smallChestPool());
       }

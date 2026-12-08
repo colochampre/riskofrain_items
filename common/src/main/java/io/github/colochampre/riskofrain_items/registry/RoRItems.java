@@ -11,7 +11,6 @@ import dev.architectury.registry.registries.RegistrySupplier;
 public class RoRItems {
   public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(RoRMod.MOD_ID, Registries.ITEM);
 
-  public static final RegistrySupplier<Item> SMALL_CHEST = ITEMS.register("small_chest_item", () -> new Item(new Item.Properties()));
   public static final RegistrySupplier<Item> BUSTLING_FUNGUS = ITEMS.register("bustling_fungus",
           () -> new BustlingFungusItem(new Item.Properties()));
   public static final RegistrySupplier<Item> CROWBAR = ITEMS.register("crowbar",

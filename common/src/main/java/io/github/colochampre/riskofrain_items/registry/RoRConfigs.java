@@ -17,6 +17,9 @@ public class RoRConfigs implements ConfigData {
   @ConfigEntry.Gui.Excluded
   private static RoRConfigs INSTANCE;
 
+  // Risk of Rain items in vanilla structure chests. Read when loot tables load: joining a world or /reload applies it
+  public boolean VANILLA_CHEST_LOOT = true;
+
   // Which mobs pick up Risk of Rain items from the ground
   public boolean VANILLA_HOSTILE_MOBS_PICK_UP = false;
   public boolean PETS_PICK_UP = false;

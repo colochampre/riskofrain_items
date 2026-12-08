@@ -14,7 +14,7 @@ public class RoRCreativeTabs {
 
   public static final RegistrySupplier<CreativeModeTab> RISKOFRAIN_TAB = CREATIVE_MODE_TABS.register("riskofrain_tab",
           () -> CreativeTabRegistry.create(builder -> builder
-                  .icon(() -> new ItemStack(RoRItems.SMALL_CHEST.get()))
+                  .icon(RoRCreativeTabs::tabIcon)
                   .title(Component.translatable("creativemodetab.riskofrain_tab"))
                   .displayItems((parameters, output) -> {
                     output.accept(RoRItems.BUSTLING_FUNGUS.get());
@@ -29,8 +29,17 @@ public class RoRCreativeTabs {
                     output.accept(RoRItems.INFUSION.get());
                     output.accept(RoRItems.ROSE_BUCKLER.get());
                     output.accept(RoRItems.SMART_SHOPPER.get());
-                    // output.accept(RoRBlocks.SMALL_CHEST.get());
+                    output.accept(RoRBlocks.SMALL_CHEST_ITEM.get());
                   })));
+
+  // Marks the tab's own Small Chest stack, which the item model draws front-on and fully lit (see SmallChestClient)
+  public static final String TAB_ICON_TAG = "RoRTabIcon";
+
+  private static ItemStack tabIcon() {
+    ItemStack stack = new ItemStack(RoRBlocks.SMALL_CHEST_ITEM.get());
+    stack.getOrCreateTag().putBoolean(TAB_ICON_TAG, true);
+    return stack;
+  }
 
   public static void init() {
     CREATIVE_MODE_TABS.register();
