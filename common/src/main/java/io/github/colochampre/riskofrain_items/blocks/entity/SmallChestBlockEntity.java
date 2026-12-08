@@ -314,16 +314,15 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     }
   }
 
-  // What the client needs to render and to size the box: no inventory
+  // What the client needs to render and to size the box: no inventory. KeepOpen is always written: the packet drops
+  // an empty tag, so a paid upright chest would never tell the client that its lid may close
   @Override
   public CompoundTag getUpdateTag() {
     CompoundTag tag = new CompoundTag();
     if (this.price > 0) {
       tag.putInt("Price", this.price);
     }
-    if (this.keepOpen) {
-      tag.putBoolean("KeepOpen", true);
-    }
+    tag.putBoolean("KeepOpen", this.keepOpen);
     this.writePose(tag);
     return tag;
   }
