@@ -7,6 +7,7 @@ import io.github.colochampre.riskofrain_items.registry.RoRBlockEntities;
 import io.github.colochampre.riskofrain_items.registry.RoRBlocks;
 import io.github.colochampre.riskofrain_items.registry.RoRConfigs;
 import io.github.colochampre.riskofrain_items.registry.RoRCreativeTabs;
+import io.github.colochampre.riskofrain_items.registry.RoRFeatures;
 import io.github.colochampre.riskofrain_items.registry.RoRItems;
 import io.github.colochampre.riskofrain_items.registry.RoRPaintings;
 import io.github.colochampre.riskofrain_items.registry.RoRSounds;
@@ -29,6 +30,7 @@ public final class RoRMod {
     // Blocks go first: loading RoRBlocks adds the block items to RoRItems.ITEMS
     RoRBlocks.init();
     RoRBlockEntities.init();
+    RoRFeatures.init();
     RoRItems.init();
     RoRCreativeTabs.init();
     RoRPaintings.init();
