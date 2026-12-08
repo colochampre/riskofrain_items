@@ -84,3 +84,22 @@ For the in-game test, also check:
 - Frequency feels right (roughly one per 30 chunks each); retune `rarity_filter` chances in the two placed features otherwise. An existing world only gets chests in newly generated chunks.
 - A tilted chest on a slope or at a block edge: the visual may float or clip (the pose does not follow the terrain); the hitbox is the lower box.
 - In a cave, the chest next to a wall or low ceiling does not clip too badly.
+
+### L3 (2026-12-08): in-game results, fixes after the first test, unlock and item sounds
+
+In-game test so far (user): Forge and Fabric passed T10 except one bug, the lid; the fix was confirmed on Fabric.
+
+Commits before this slice:
+- `d09fe2d`: a paid upright chest's lid never closed. The block entity data packet drops an empty tag, so the client never learned `KeepOpen` was gone; `getUpdateTag` now always writes `KeepOpen`.
+- `7a422a1`: the half-buried render sink goes from 5 to 4 pixels (`SINK_PIXELS`), hitbox unchanged (user request).
+- `9e81634`: new setting `VANILLA_CHEST_LOOT`, default true, applied when the loot tables load; turns the Risk of Rain items in vanilla chests off.
+- `5be6c66`: 12 positional stereo sounds (coin, insufficient funds, lens crit, repulsion armor plate) converted to mono with ffmpeg. Minecraft only positions and fades mono sounds; the chat sounds stay stereo.
+
+This slice (commit `feat: add unlock, item spawn and item land sounds to the small chest`):
+- 7 sounds registered in `sounds.json` and `RoRSounds` (`interactive.chest_unlock`, `interactive.item_spawn_tier1..3`, `interactive.item_land_tier1..3`), category block. Subtitles in this mod are plain strings in `sounds.json`, not lang keys, so no lang change.
+- When the price reaches 0 the chest plays `chest_unlock` (no longer vanilla `CHEST_OPEN`) and the lid opens at once. The item pops `POP_DELAY_TICKS` (20) later, rolled then; the spawn sound depends on the tier from the `ItemUtils` lists (`ItemUtils.getTier`: common 1, uncommon 2, legendary 3; the legendary list is now an empty real list, the chest still never gives one).
+- The countdown (`popDelay`) is saved as `PopDelay` in `saveAdditional` only: not in the loot table copy (only `Price`), not in the update tag. Chest broken during the delay: `SmallChestBlock.onRemove` calls `popPendingItem`, so the item pops at the chest. Right-clicking during the delay opens the inventory (price is 0); there is a single counter, so nothing pops twice.
+- After popping, the chest follows the ItemEntity for `LAND_TRACKING_TICKS` (100): the first tick with `onGround()` it plays `item_land_tierN` at the item and stops; it also stops if the entity is removed. Server side, not persisted.
+- `./gradlew build` passes.
+
+For the in-game test, check: timing of the pop against the unlock sound (tune `POP_DELAY_TICKS`), the spawn and landing sounds for common and uncommon, breaking the chest within the second after paying (item pops, sound plays once), saving and quitting during that second (item still pops after loading), the landing sound when the item falls on a slope or is picked up before landing (no sound).
