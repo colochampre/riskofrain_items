@@ -34,7 +34,7 @@ Out of scope (user, 2026-12-08): no crafting recipe, ever: chests are only found
 - [x] T6 S7: configured and placed features for surface and caves, added on both loaders.
 - [x] T7 S9: changelog and lang.
 - [x] T8: build and both dedicated servers: build, world generation (surface and caves) and boot on Forge and Fabric (L2). Paying, opening and breaking need a player and were covered by T10 (L4).
-- [ ] T9: fresh review.
+- [x] T9: fresh review.
 - [x] T10: user in-game test on Fabric and Forge (L4).
 
 Risk: item 6 (no automated tests), plus rendering and world generation, which only the in-game test can confirm.
@@ -109,3 +109,9 @@ For the in-game test, check: timing of the pop against the unlock sound (tune `P
   - Item icon (`f32e6c9`): inventories show the chest isometric like the vanilla chest (`gui` rotation `[30, 225, 0]`, scale 0.625 in `models/item/small_chest.json`). The creative tab icon is a stack tagged `RoRTabIcon`; the `riskofrain_items:tab_icon` item property switches it to `small_chest_tab_icon.json`, front-on with `gui_light: front`, since the side GUI light left the front face dark.
   - The inventory lid uses the shulker box open and close sounds (`0533a74`), and the lid opens to 78 degrees instead of 90 (`LID_OPEN_DEGREES`, `7f74e2a`).
   - The new `VANILLA_CHEST_LOOT` setting: with it off, the user found no Risk of Rain items in vanilla structure chests.
+- L5 (2026-12-08) T9 fresh review:
+  - No HIGH findings.
+  - MEDIUM fixed: the feature no longer places on or under a double plant half (it left the other half floating); the model load failure is cached until the next resource reload instead of retrying and logging every frame.
+  - LOW fixed: payment works from the off hand (main hand passes when only the off hand holds gold); picked (creative middle-click) chests are placed upright, without pose, held-open lid or pending pop; the loot table now has `copy_name`, so a renamed chest keeps its name when broken.
+  - LOW accepted: `/clone` or structure copies during the 20-tick pop delay can pop the item twice (needs op and exact timing); spectators can open the empty read-only menu of a sealed chest.
+  - Residual risks: the Forge reload listener is registered in CLIENT_SETUP; the feature order can cycle with other mods' biome modifications.
