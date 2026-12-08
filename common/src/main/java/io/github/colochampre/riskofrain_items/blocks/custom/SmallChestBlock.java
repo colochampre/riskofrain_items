@@ -1,5 +1,6 @@
 package io.github.colochampre.riskofrain_items.blocks.custom;
 
+import com.mojang.serialization.MapCodec;
 import io.github.colochampre.riskofrain_items.blocks.entity.SmallChestBlockEntity;
 import io.github.colochampre.riskofrain_items.registry.RoRBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -29,6 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class SmallChestBlock extends BaseEntityBlock {
+  public static final MapCodec<SmallChestBlock> CODEC = simpleCodec(SmallChestBlock::new);
   public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
   // Facing north or south the chest is wide along x; east or west, along z
   private static final VoxelShape SHAPE_X = Block.box(0, 0, 2, 16, 12, 14);
@@ -41,6 +43,11 @@ public class SmallChestBlock extends BaseEntityBlock {
     super(props);
     this.registerDefaultState(this.stateDefinition.any()
             .setValue(FACING, Direction.NORTH));
+  }
+
+  @Override
+  protected MapCodec<? extends BaseEntityBlock> codec() {
+    return CODEC;
   }
 
   @Override

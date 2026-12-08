@@ -15,7 +15,7 @@ public class RoRBlocks {
   public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(RoRMod.MOD_ID, Registries.BLOCK);
 
   public static final RegistrySupplier<Block> SMALL_CHEST = BLOCKS.register("small_chest",
-          () -> new SmallChestBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
+          () -> new SmallChestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
                   .strength(6f).requiresCorrectToolForDrops().noOcclusion()));
   // Its item shows the remaining price, so it is not a plain BlockItem
   public static final RegistrySupplier<Item> SMALL_CHEST_ITEM = RoRItems.ITEMS.register("small_chest",

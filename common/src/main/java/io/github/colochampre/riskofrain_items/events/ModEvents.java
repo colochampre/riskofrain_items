@@ -155,10 +155,11 @@ public class ModEvents {
     newPlayer.setHealth(oldPlayer.getHealth());
   }
 
-  // Matches the current modifier and the ones earlier versions added with random ids
+  // Matches the current modifier and the ones earlier versions added with random ids. 1.20.4 has no getName(), so the
+  // name is read from the saved tag
   private static boolean isInfusion(AttributeModifier modifier) {
     return modifier.getId().equals(INFUSION_MODIFIER_ID)
-            || (modifier.getName().equals(INFUSION_MODIFIER_NAME) && modifier.getOperation() == AttributeModifier.Operation.ADDITION);
+            || (modifier.save().getString("Name").equals(INFUSION_MODIFIER_NAME) && modifier.getOperation() == AttributeModifier.Operation.ADDITION);
   }
 
   private static float lensMakersGlassesProc(DamageSource source, float amount) {
