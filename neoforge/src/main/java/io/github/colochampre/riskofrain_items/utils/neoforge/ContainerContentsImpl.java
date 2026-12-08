@@ -1,10 +1,10 @@
-package io.github.colochampre.riskofrain_items.utils.forge;
+package io.github.colochampre.riskofrain_items.utils.neoforge;
 
 import io.github.colochampre.riskofrain_items.utils.ContainerContents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public final class ContainerContentsImpl {
   private ContainerContentsImpl() {
@@ -13,7 +13,7 @@ public final class ContainerContentsImpl {
   // Mod backpacks expose their slots as an item handler. A stack without one, like a shulker box, keeps its items
   // in NBT. Only one of the two is read, so nothing is counted twice
   public static int countInside(ItemStack container, Item item) {
-    IItemHandler handler = container.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+    IItemHandler handler = container.getCapability(Capabilities.ItemHandler.ITEM);
     if (handler == null) {
       return ContainerContents.countInTag(container, item);
     }
