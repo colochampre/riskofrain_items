@@ -11,6 +11,8 @@ public class RoRSounds {
   public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(RoRMod.MOD_ID, Registries.SOUND_EVENT);
 
   public static final RegistrySupplier<SoundEvent> COIN_PROC = registerSoundEvent("interactive.coin.proc");
+  public static final RegistrySupplier<SoundEvent> INSUFFICIENT_FOUNDS =
+          registerSoundEvent("interactive.insufficient_founds.proc");
 
   public static final RegistrySupplier<SoundEvent> BUNGUS_PROC_1 =
           registerSoundEvent("item.bustling_fungus.proc_1");

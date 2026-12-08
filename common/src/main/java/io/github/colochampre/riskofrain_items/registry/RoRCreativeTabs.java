@@ -14,7 +14,7 @@ public class RoRCreativeTabs {
 
   public static final RegistrySupplier<CreativeModeTab> RISKOFRAIN_TAB = CREATIVE_MODE_TABS.register("riskofrain_tab",
           () -> CreativeTabRegistry.create(builder -> builder
-                  .icon(() -> new ItemStack(RoRItems.SMALL_CHEST.get()))
+                  .icon(() -> new ItemStack(RoRBlocks.SMALL_CHEST_ITEM.get()))
                   .title(Component.translatable("creativemodetab.riskofrain_tab"))
                   .displayItems((parameters, output) -> {
                     output.accept(RoRItems.BUSTLING_FUNGUS.get());
@@ -29,7 +29,7 @@ public class RoRCreativeTabs {
                     output.accept(RoRItems.INFUSION.get());
                     output.accept(RoRItems.ROSE_BUCKLER.get());
                     output.accept(RoRItems.SMART_SHOPPER.get());
-                    // output.accept(RoRBlocks.SMALL_CHEST.get());
+                    output.accept(RoRBlocks.SMALL_CHEST_ITEM.get());
                   })));
 
   public static void init() {

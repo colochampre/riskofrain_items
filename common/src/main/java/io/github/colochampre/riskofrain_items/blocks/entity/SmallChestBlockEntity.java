@@ -1,99 +1,336 @@
 package io.github.colochampre.riskofrain_items.blocks.entity;
-/*
+
 import io.github.colochampre.riskofrain_items.registry.RoRBlockEntities;
+import io.github.colochampre.riskofrain_items.registry.RoRSounds;
+import io.github.colochampre.riskofrain_items.utils.ItemUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.ChestLidController;
+import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class SmallChestBlockEntity extends BlockEntity implements MenuProvider {
-  private int price = 36;
-  private final ItemStackHandler itemHandler = new ItemStackHandler(27) {
+import java.util.Map;
+
+/**
+ * State of a Small Chest: the remaining price (sealed while above 0), the half-buried pose it spawned with, and the
+ * 27 slots it works with once paid. A placed chest item with this block entity data loads it as is, so the
+ * remaining price travels in the item's BlockEntityTag.
+ */
+public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
+  public static final int SIZE = 27;
+  public static final int WORLD_PRICE = 36;
+  public static final float MAX_TILT = 15.0F;
+  public static final float SINK_PIXELS = 5.0F;
+
+  // Same values as the drones' taming prices (AbstractDroneEntity)
+  private static final Map<Item, Integer> GOLD_VALUES = Map.of(
+          Items.GOLD_NUGGET, 1,
+          Items.RAW_GOLD, 6,
+          Items.GOLD_INGOT, 9,
+          Items.RAW_GOLD_BLOCK, 54,
+          Items.GOLD_BLOCK, 81);
+
+  private NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
+  private int price;
+  // Paid but not used yet: the lid stays open until the inventory is first opened (not saved on the item)
+  private boolean keepOpen;
+  private boolean posed;
+  private float yaw;
+  private float tiltX;
+  private float tiltZ;
+
+  // Client side animation state
+  private final ChestLidController lidController = new ChestLidController();
+  private int clientOpeners;
+
+  private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
     @Override
-    protected void onContentsChanged(int slot) {
-      setChanged();
+    protected void onOpen(Level level, BlockPos pos, BlockState state) {
+      playLidSound(level, pos, SoundEvents.CHEST_OPEN);
+    }
+
+    @Override
+    protected void onClose(Level level, BlockPos pos, BlockState state) {
+      playLidSound(level, pos, SoundEvents.CHEST_CLOSE);
+    }
+
+    @Override
+    protected void openerCountChanged(Level level, BlockPos pos, BlockState state, int oldCount, int newCount) {
+      level.blockEvent(pos, state.getBlock(), 1, newCount);
+    }
+
+    @Override
+    protected boolean isOwnContainer(Player player) {
+      return player.containerMenu instanceof ChestMenu menu && menu.getContainer() == SmallChestBlockEntity.this;
     }
   };
-
-  LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
 
   public SmallChestBlockEntity(BlockPos pos, BlockState state) {
     super(RoRBlockEntities.SMALL_CHEST.get(), pos, state);
   }
 
+  public static int initialPrice(Difficulty difficulty) {
+    // Hard charges 50% more, like the drones
+    return difficulty == Difficulty.HARD ? (int) (WORLD_PRICE * 1.5) : WORLD_PRICE;
+  }
+
+  /**
+   * Gives a freshly generated chest its price and a random half-buried pose. For world generation: it does not
+   * sync, because the chunk is sent with the data when a player loads it.
+   */
+  public void initWorldGenerated(RandomSource random, Difficulty difficulty) {
+    this.price = initialPrice(difficulty);
+    this.posed = true;
+    this.yaw = random.nextFloat() * 360.0F;
+    this.tiltX = (random.nextFloat() * 2.0F - 1.0F) * MAX_TILT;
+    this.tiltZ = (random.nextFloat() * 2.0F - 1.0F) * MAX_TILT;
+  }
+
+  public boolean isSealed() {
+    return this.price > 0;
+  }
+
+  public int getPrice() {
+    return this.price;
+  }
+
+  public boolean isPosed() {
+    return this.posed;
+  }
+
+  public float getYaw() {
+    return this.yaw;
+  }
+
+  public float getTiltX() {
+    return this.tiltX;
+  }
+
+  public float getTiltZ() {
+    return this.tiltZ;
+  }
+
+  // The collision box cannot rotate, so a posed chest picks the axis closest to its yaw
+  public boolean isWideAlongX() {
+    return Math.abs(Mth.sin(this.yaw * Mth.DEG_TO_RAD)) < 0.7071F;
+  }
+
+  /** Lid openness for rendering, eased like the vanilla chest lid. */
+  public float getLidOpenness(float partialTick) {
+    float openness = 1.0F - this.lidController.getOpenness(partialTick);
+    return 1.0F - openness * openness * openness;
+  }
+
+  // Payment (server)
+
+  /** Right click on a sealed chest: pays with the held gold, or complains. */
+  public InteractionResult pay(ServerLevel level, Player player, ItemStack held) {
+    BlockPos pos = this.worldPosition;
+    Integer value = GOLD_VALUES.get(held.getItem());
+    if (value == null) {
+      level.playSound(null, pos, RoRSounds.INSUFFICIENT_FOUNDS.get(), SoundSource.BLOCKS, 0.5F, pitch(level));
+      player.displayClientMessage(Component.translatable("message.riskofrain_items.small_chest.gold_only",
+              this.price).withStyle(ChatFormatting.YELLOW), true);
+      return InteractionResult.SUCCESS;
+    }
+    if (!player.getAbilities().instabuild) {
+      held.shrink(1);
+    }
+    level.playSound(null, pos, RoRSounds.COIN_PROC.get(), SoundSource.BLOCKS, 1.0F, pitch(level));
+    // Overpaying is lost, as with the drones
+    this.price = Math.max(0, this.price - value);
+    this.setChanged();
+    if (this.price > 0) {
+      player.displayClientMessage(Component.translatable("message.riskofrain_items.small_chest.price",
+              this.price).withStyle(ChatFormatting.YELLOW), true);
+    } else {
+      this.open(level);
+    }
+    this.sync();
+    return InteractionResult.SUCCESS;
+  }
+
+  // The price is paid: the lid opens and stays open, and one item pops out, rolled now
+  private void open(ServerLevel level) {
+    this.keepOpen = true;
+    BlockPos pos = this.worldPosition;
+    level.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.6F, 0.9F);
+    ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5,
+            new ItemStack(ItemUtils.getSmallChestItem()));
+    item.setDeltaMovement((level.random.nextDouble() - 0.5) * 0.1, 0.3, (level.random.nextDouble() - 0.5) * 0.1);
+    level.addFreshEntity(item);
+  }
+
+  private static float pitch(Level level) {
+    return 1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.2F;
+  }
+
+  private void sync() {
+    if (this.level != null && !this.level.isClientSide) {
+      this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+    }
+  }
+
+  // Inventory
+
   @Override
-  public Component getDisplayName() {
-    return Component.translatable("block.riskofrain_items.small_chest.name");
+  public boolean canPlaceItem(int slot, ItemStack stack) {
+    return !this.isSealed();
+  }
+
+  @Override
+  public void startOpen(Player player) {
+    if (this.level == null || this.remove || player.isSpectator()) {
+      return;
+    }
+    if (this.keepOpen) {
+      this.keepOpen = false;
+      this.setChanged();
+      this.sync();
+    }
+    this.openersCounter.incrementOpeners(player, this.level, this.worldPosition, this.getBlockState());
+  }
+
+  @Override
+  public void stopOpen(Player player) {
+    if (this.level != null && !this.remove && !player.isSpectator()) {
+      this.openersCounter.decrementOpeners(player, this.level, this.worldPosition, this.getBlockState());
+    }
+  }
+
+  private void playLidSound(Level level, BlockPos pos, net.minecraft.sounds.SoundEvent sound) {
+    level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, SoundSource.BLOCKS, 0.5F,
+            level.random.nextFloat() * 0.1F + 0.9F);
+  }
+
+  public static void tick(Level level, BlockPos pos, BlockState state, SmallChestBlockEntity chest) {
+    if (level.isClientSide) {
+      chest.lidController.shouldBeOpen(chest.keepOpen || chest.clientOpeners > 0);
+      chest.lidController.tickLid();
+    } else if (!chest.isSealed()) {
+      chest.openersCounter.recheckOpeners(level, pos, state);
+    }
+  }
+
+  @Override
+  public boolean triggerEvent(int id, int type) {
+    if (id == 1) {
+      this.clientOpeners = type;
+      return true;
+    }
+    return super.triggerEvent(id, type);
+  }
+
+  @Override
+  protected Component getDefaultName() {
+    return Component.translatable("block.riskofrain_items.small_chest");
+  }
+
+  @Override
+  protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    return ChestMenu.threeRows(containerId, inventory, this);
+  }
+
+  @Override
+  public int getContainerSize() {
+    return SIZE;
+  }
+
+  @Override
+  protected NonNullList<ItemStack> getItems() {
+    return this.items;
+  }
+
+  @Override
+  protected void setItems(NonNullList<ItemStack> items) {
+    this.items = items;
+  }
+
+  // Data
+
+  @Override
+  public void load(CompoundTag tag) {
+    super.load(tag);
+    this.price = tag.getInt("Price");
+    this.keepOpen = tag.getBoolean("KeepOpen");
+    this.posed = tag.getBoolean("Posed");
+    this.yaw = tag.getFloat("Yaw");
+    this.tiltX = tag.getFloat("TiltX");
+    this.tiltZ = tag.getFloat("TiltZ");
+    this.items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
+    if (!this.tryLoadLootTable(tag)) {
+      ContainerHelper.loadAllItems(tag, this.items);
+    }
+  }
+
+  @Override
+  protected void saveAdditional(CompoundTag tag) {
+    super.saveAdditional(tag);
+    // The price key is only written while sealed, so the loot table copies nothing from a paid chest
+    if (this.price > 0) {
+      tag.putInt("Price", this.price);
+    }
+    if (this.keepOpen) {
+      tag.putBoolean("KeepOpen", true);
+    }
+    this.writePose(tag);
+    if (!this.trySaveLootTable(tag)) {
+      ContainerHelper.saveAllItems(tag, this.items, false);
+    }
+  }
+
+  private void writePose(CompoundTag tag) {
+    if (this.posed) {
+      tag.putBoolean("Posed", true);
+      tag.putFloat("Yaw", this.yaw);
+      tag.putFloat("TiltX", this.tiltX);
+      tag.putFloat("TiltZ", this.tiltZ);
+    }
+  }
+
+  // What the client needs to render and to size the box: no inventory
+  @Override
+  public CompoundTag getUpdateTag() {
+    CompoundTag tag = new CompoundTag();
+    if (this.price > 0) {
+      tag.putInt("Price", this.price);
+    }
+    if (this.keepOpen) {
+      tag.putBoolean("KeepOpen", true);
+    }
+    this.writePose(tag);
+    return tag;
   }
 
   @Nullable
   @Override
-  public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-    return null;
-  }
-
-  @Override
-  public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-    if (cap == ForgeCapabilities.ITEM_HANDLER) {
-      return lazyItemHandler.cast();
-    }
-    return super.getCapability(cap, side);
-  }
-
-  @Override
-  public void onLoad() {
-    super.onLoad();
-    lazyItemHandler = LazyOptional.of(() -> itemHandler);
-  }
-
-  @Override
-  public void invalidateCaps() {
-    super.invalidateCaps();
-    lazyItemHandler.invalidate();
-  }
-
-  @Override
-  protected void saveAdditional(CompoundTag nbt) {
-    nbt.put("inventory", itemHandler.serializeNBT());
-    nbt.putInt("price", this.price);
-    super.saveAdditional(nbt);
-  }
-
-  @Override
-  public void load(CompoundTag nbt) {
-    super.load(nbt);
-    itemHandler.deserializeNBT(nbt.getCompound("inventory"));
-    price = nbt.getInt("price");
-  }
-
-  public void drop() {
-    SimpleContainer inventory = new SimpleContainer(itemHandler.getSlots());
-    for (int i = 0; i < itemHandler.getSlots(); i++) {
-      inventory.setItem(i, itemHandler.getStackInSlot(i));
-    }
-    Containers.dropContents(this.level, this.worldPosition, inventory);
-  }
-
-  public static void tick(Level level, BlockPos blockPos, BlockState blockState, SmallChestBlockEntity entity) {
-    if (level.isClientSide()) {
-      return;
-    }
+  public Packet<ClientGamePacketListener> getUpdatePacket() {
+    return ClientboundBlockEntityDataPacket.create(this);
   }
 }
-*/

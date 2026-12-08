@@ -1,7 +1,7 @@
 {
   "creativemodetab.riskofrain_tab": "Risk of Rain",
 
-  "block.riskofrain_items.small_chest": "Small Chest",
+  "block.riskofrain_items.small_chest": "Cofre pequeño",
 
   "item.riskofrain_items.bustling_fungus": "Hongo agitado",
   "item.riskofrain_items.crowbar": "Palanca",
@@ -11,12 +11,15 @@
   "item.riskofrain_items.lens_makers_glasses": "Gafas del creador de lentes",
   "item.riskofrain_items.repulsion_armor_plate": "Placa de armadura de repulsion",
   "item.riskofrain_items.rose_buckler": "§aBroquel de la rosa",
-  "item.riskofrain_items.small_chest_item": "Cofre pequeño",
   "item.riskofrain_items.smart_shopper": "§aComprador inteligente",
   "item.riskofrain_items.soldiers_syringe": "Jeringuilla del soldado",
   "item.riskofrain_items.topaz_brooch": "Broche de topacio",
   "item.riskofrain_items.tougher_times": "Tiempos mas dificiles",
   "item.riskofrain_items.ukulele": "§aUkelele",
+
+  "item.riskofrain_items.small_chest.tooltip_price": "Precio restante: %s de oro",
+  "message.riskofrain_items.small_chest.price": "Precio restante: %s de oro",
+  "message.riskofrain_items.small_chest.gold_only": "Este cofre solo acepta oro. Precio restante: %s",
 
   "item.riskofrain_items.bustling_fungus.tooltip_1": "Al permanecer quieto 2 segundos:",
   "item.riskofrain_items.bustling_fungus.tooltip_2": "Cura 5% (+2.25% por stack) de",
