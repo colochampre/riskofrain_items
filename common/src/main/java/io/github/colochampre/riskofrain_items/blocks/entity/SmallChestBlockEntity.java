@@ -46,7 +46,8 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
   public static final int SIZE = 27;
   public static final int WORLD_PRICE = 36;
   public static final float MAX_TILT = 15.0F;
-  public static final float SINK_PIXELS = 5.0F;
+  // Render only: the posed box in SmallChestBlock keeps its own height
+  public static final float SINK_PIXELS = 4.0F;
 
   // Same values as the drones' taming prices (AbstractDroneEntity)
   private static final Map<Item, Integer> GOLD_VALUES = Map.of(
