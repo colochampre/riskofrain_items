@@ -14,13 +14,14 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 @Environment(EnvType.CLIENT)
 public class SmallChestRenderer implements BlockEntityRenderer<SmallChestBlockEntity> {
   private static final ResourceLocation TEXTURE = new ResourceLocation(RoRMod.MOD_ID, "textures/block/small_chest.png");
   // Center of the chest volume in block units: the tilt pivots around it
   private static final float PIVOT_Y = 0.375F;
+  // How far the lid swings back when fully open, short of upright
+  private static final float LID_OPEN_DEGREES = 78.0F;
 
   public SmallChestRenderer(BlockEntityRendererProvider.Context context) {
   }
@@ -53,7 +54,7 @@ public class SmallChestRenderer implements BlockEntityRenderer<SmallChestBlockEn
 
     // Opening raises the front of the lid around its back hinge
     poseStack.translate(model.hingeX(), model.hingeY(), model.hingeZ());
-    poseStack.mulPose(Axis.XP.rotation(chest.getLidOpenness(partialTick) * Mth.HALF_PI));
+    poseStack.mulPose(Axis.XP.rotationDegrees(chest.getLidOpenness(partialTick) * LID_OPEN_DEGREES));
     poseStack.translate(-model.hingeX(), -model.hingeY(), -model.hingeZ());
     model.renderLid(poseStack, consumer, light, overlay);
     poseStack.popPose();
