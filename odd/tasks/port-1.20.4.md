@@ -19,7 +19,7 @@ User request (2026-12-08): "Hecho el merge, arrancá con el port a 1.20.4"
 | T1 | S1, S2, S4 | inline | done | Gradle setup: `forge/` -> `neoforge/`, versions, NeoForge metadata, per-version run dirs, biome modifier workaround (`44f7f50`). |
 | T2 | S1, S3 | inline | done | Common API breaks fixed (`8f8f428`): block codec, `Properties.ofFullCopy`, `AttributeModifier.getName`. Build green. |
 | T3 | S3 | inline | done | NeoForge entrypoint, events, config screen and `Capabilities.ItemHandler.ITEM` for backpacks (`44f7f50`). Mixin targets checked with javap against the 1.20.4 jar (L4). |
-| T4 | S3 | inline | in progress | Fabric and NeoForge dedicated servers reach `Done` and stop cleanly; Small Chest, world generation and pet pickup pass on both (L5). Pending: in-game checks by the user (client mixins, rendering, config screen, backpack compat). |
+| T4 | S3 | inline | done | Fabric and NeoForge dedicated servers reach `Done` and stop cleanly; Small Chest, world generation and pet pickup pass on both (L5). In-game checks by the user pass on both loaders (L6). Backpack compat stays untested: no 1.20.4 backpack build at hand. |
 
 ## Log
 
@@ -33,3 +33,4 @@ User request (2026-12-08): "Hecho el merge, arrancá con el port a 1.20.4"
 ## Pending
 
 - In-game checks by the user: Small Chest rendering and payment, carried-item icons above mobs (client mixins), Goat Hoof field of view on both loaders, config screen (Mod Menu on Fabric, mods list on NeoForge), Infusion keeps working across death, and backpack counting once 1.20.4 builds of Sophisticated Backpacks (NeoForge) are available.
+- L6 (2026-12-08): User in-game tests on 1.20.4: NeoForge "Todo ok!", Fabric "Todo ok en Fabric también" (Small Chest generation, rendering, payment, lid and sounds; carried-item icons; Goat Hoof field of view; config screen; Infusion across death; painting names).
