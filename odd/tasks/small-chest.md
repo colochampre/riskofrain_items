@@ -31,9 +31,9 @@ Out of scope (user, 2026-12-08): no crafting recipe, ever: chests are only found
 - [x] T3 S3, S4: client renderer with the lid animation (paid lid stays open, then vanilla-like), registered on both loaders; opening the 27-slot menu with the vanilla chest screen.
 - [x] T4 S5: block loot table that keeps the price on the item, `mineable/pickaxe` tag, tooltip with the price, contents drop.
 - [x] T5 S6: random pose at generation, rendered by the renderer, lower box for half-buried chests, upright when placed by a player.
-- [ ] T6 S7: configured and placed features for surface and caves, added on both loaders.
-- [ ] T7 S9: changelog and lang.
-- [ ] T8: build and both dedicated servers (rcon checks: a generated chest exists with a price, paying lowers it and opens it, breaking keeps the price).
+- [x] T6 S7: configured and placed features for surface and caves, added on both loaders.
+- [x] T7 S9: changelog and lang.
+- [ ] T8: build and both dedicated servers. Done: build, world generation (surface and caves) and boot on Forge and Fabric (L2). Pending: paying lowers the price and opens it, breaking keeps the price (needs a player, so the in-game test).
 - [ ] T9: fresh review.
 - [ ] T10: user in-game test on Fabric and Forge.
 
@@ -64,3 +64,23 @@ For T8 and the in-game test, check:
 - A paid chest stays open after reloading the world (it animates open once on load) until its menu is opened or it is picked up; a chest picked up sealed keeps its price and places sealed and upright, with a paid pick-up placed as an open chest.
 - Menu opens on both loaders, hoppers cannot insert into a sealed chest, contents drop on break, only a pickaxe drops the chest.
 - Dedicated server: the client classes must not load (`SmallChestClient` is only reached through `EnvExecutor`).
+
+### L2 (2026-12-08): T6 and T7 implemented, verified on dedicated servers
+
+Commits: `feat: generate small chests on the surface and in caves`, `docs: add the small chest to the changelog and the task log`. `./gradlew build` passes.
+
+Design:
+- `SmallChestFeature` (`Feature<NoneFeatureConfiguration>`, registered in `RoRFeatures` through Architectury `DeferredRegister`): places one chest at the origin if the block is air or replaceable, has no fluid, rests on a sturdy top face that is not a log, leaves or fluid, and has no fluid on its other sides. It sets a random FACING (the renderer only uses the stored yaw) and calls `initWorldGenerated(random, level.getDifficulty())` on the block entity (`LevelAccessor.getDifficulty()` works on a `WorldGenLevel`; verified: Hard gives 54).
+- JSON: `configured_feature/small_chest`, `placed_feature/small_chest_surface` (rarity_filter 32, in_square, heightmap `MOTION_BLOCKING_NO_LEAVES`, biome) and `placed_feature/small_chest_cave` (rarity_filter 2, in_square, height_range from bottom+8 to y=50, environment_scan down to a solid floor through air or cave air up to 32 blocks, random_offset y+1 because the scan returns the floor block, biome).
+- Biomes: Architectury `BiomeModifications.addProperties` from `RoRFeatures.init()` (common), no per-loader code. Surface: `#minecraft:is_overworld` minus `is_ocean` and `is_river` (beaches included), step `VEGETAL_DECORATION`. Caves: all `is_overworld` biomes, step `UNDERGROUND_DECORATION`. The surface heightmap ignores leaves, and the feature rejects a log or leaf floor, so chests do not sit on trees. Works on Forge (Architectury ships its own biome modifier) and Fabric.
+- Rates measured on 256 chunk samples (seed 424242): the first cave config (rarity_filter 32) gave 0 cave chests, because a random position is rarely open air. Without a rarity filter it gave about 1 per 16 chunks, so the final config uses chance 2, about 1 per 30. Combined: 32 chests in 512 chunks over land and caves (surface about 1 per 23 on land chunks, caves 18 in 512, across Forge and Fabric runs). Easy to tune in the JSON.
+
+Server results (Forge 47.4.3 and Fabric, `runServer`, rcon): the `forge/run` and `fabric/run` worlds are flat (no biome features), so a temporary normal world `worldgen_test` with seed 424242 was used (server.properties restored, the folder removed). Forced chunks 256..511 / -256..-1 and 4000..4255 / 0..255, counted and located chests with a `/clone ... filtered` bisection into a throwaway chunk (non-destructive). Chests at y 12 to 119 found, each with `Price: 36`, `Posed: 1b`, `Yaw`, `TiltX`, `TiltZ` (checked with `/data get block`); `/place feature riskofrain_items:small_chest` gives 36 on Normal and 54 on Hard on both loaders. No error from the mod in either log (other mods log their own). Test blocks removed, chunks unforced, servers stopped through rcon. A manual test chest left in the flat `forge/run/world` was removed.
+
+Not covered by the servers (needs a player): paying, opening, breaking, rendering.
+
+For the in-game test, also check:
+- Surface chests sit on the ground, half-buried, not on trees, not in water, and appear in plains, forests, deserts, snow, mountains and beaches but not in oceans or rivers; caves chests are on cave floors and not in lava or water, and can show up under oceans.
+- Frequency feels right (roughly one per 30 chunks each); retune `rarity_filter` chances in the two placed features otherwise. An existing world only gets chests in newly generated chunks.
+- A tilted chest on a slope or at a block edge: the visual may float or clip (the pose does not follow the terrain); the hitbox is the lower box.
+- In a cave, the chest next to a wall or low ceiling does not clip too badly.
