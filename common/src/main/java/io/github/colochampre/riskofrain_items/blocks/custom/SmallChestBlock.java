@@ -111,11 +111,9 @@ public class SmallChestBlock extends BaseEntityBlock {
     if (!(level.getBlockEntity(pos) instanceof SmallChestBlockEntity chest)) {
       return InteractionResult.PASS;
     }
-    if (level.isClientSide) {
-      return InteractionResult.SUCCESS;
-    }
+    ItemStack held = player.getItemInHand(hand);
+    // Checked on both sides: if the client answered SUCCESS for the main hand, it would never try the off hand
     if (chest.isSealed()) {
-      ItemStack held = player.getItemInHand(hand);
       if (hand == InteractionHand.MAIN_HAND && !SmallChestBlockEntity.isGold(held)
               && SmallChestBlockEntity.isGold(player.getOffhandItem())) {
         return InteractionResult.PASS;
@@ -123,6 +121,11 @@ public class SmallChestBlock extends BaseEntityBlock {
       if (hand == InteractionHand.OFF_HAND && !SmallChestBlockEntity.isGold(held)) {
         return InteractionResult.PASS;
       }
+    }
+    if (level.isClientSide) {
+      return InteractionResult.SUCCESS;
+    }
+    if (chest.isSealed()) {
       // Anything but gold plays the insufficient funds feedback
       return chest.pay((ServerLevel) level, player, held);
     }
