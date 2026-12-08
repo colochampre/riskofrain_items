@@ -90,6 +90,10 @@ public class SmallChestBlock extends BaseEntityBlock {
   public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
     if (!state.is(newState.getBlock())) {
       if (level.getBlockEntity(pos) instanceof SmallChestBlockEntity chest) {
+        // Broken during the unlock delay: the player paid, so the item pops out right now
+        if (level instanceof ServerLevel serverLevel) {
+          chest.popPendingItem(serverLevel);
+        }
         Containers.dropContents(level, pos, chest);
         level.updateNeighbourForOutputSignal(pos, this);
       }

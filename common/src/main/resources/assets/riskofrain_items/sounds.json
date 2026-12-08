@@ -57,6 +57,76 @@
       }
     ]
   },
+  "interactive.chest_unlock": {
+    "category": "block",
+    "subtitle": "Chest unlocks",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/chest_unlock_01",
+        "stream": true
+      }
+    ]
+  },
+  "interactive.item_spawn_tier1": {
+    "category": "block",
+    "subtitle": "Item appears (Common)",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/item_spawn_tier1_01",
+        "stream": true
+      }
+    ]
+  },
+  "interactive.item_spawn_tier2": {
+    "category": "block",
+    "subtitle": "Item appears (Uncommon)",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/item_spawn_tier2_01",
+        "stream": true
+      }
+    ]
+  },
+  "interactive.item_spawn_tier3": {
+    "category": "block",
+    "subtitle": "Item appears (Legendary)",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/item_spawn_tier3_01",
+        "stream": true
+      }
+    ]
+  },
+  "interactive.item_land_tier1": {
+    "category": "block",
+    "subtitle": "Item lands (Common)",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/item_land_tier1_01",
+        "stream": true
+      }
+    ]
+  },
+  "interactive.item_land_tier2": {
+    "category": "block",
+    "subtitle": "Item lands (Uncommon)",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/item_land_tier2_01",
+        "stream": true
+      }
+    ]
+  },
+  "interactive.item_land_tier3": {
+    "category": "block",
+    "subtitle": "Item lands (Legendary)",
+    "sounds": [
+      {
+        "name": "riskofrain_items:interactive/item_land_tier3_01",
+        "stream": true
+      }
+    ]
+  },
   "item.bustling_fungus.proc_1": {
     "category": "item",
     "subtitle": "Bustling Fungus proc",

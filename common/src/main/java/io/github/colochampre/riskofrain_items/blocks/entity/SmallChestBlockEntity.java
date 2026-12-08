@@ -11,6 +11,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -48,6 +49,10 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
   public static final float MAX_TILT = 15.0F;
   // Render only: the posed box in SmallChestBlock keeps its own height
   public static final float SINK_PIXELS = 4.0F;
+  // The unlock sound has an opening and then an ejection: the item pops out this many ticks after the last payment
+  public static final int POP_DELAY_TICKS = 20;
+  // How long the chest follows its popped item, waiting for it to land
+  public static final int LAND_TRACKING_TICKS = 100;
 
   // Same values as the drones' taming prices (AbstractDroneEntity)
   private static final Map<Item, Integer> GOLD_VALUES = Map.of(
@@ -61,6 +66,12 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
   private int price;
   // Paid but not used yet: the lid stays open until the inventory is first opened (not saved on the item)
   private boolean keepOpen;
+  // Ticks left until the item pops out, 0 when none is pending (saved, so a reload does not lose the item)
+  private int popDelay;
+  // The popped item the chest follows to play its landing sound (not saved)
+  @Nullable
+  private ItemEntity trackedItem;
+  private int trackingTicks;
   private boolean posed;
   private float yaw;
   private float tiltX;
@@ -177,15 +188,68 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     return InteractionResult.SUCCESS;
   }
 
-  // The price is paid: the lid opens and stays open, and one item pops out, rolled now
+  // The price is paid: the lid opens and stays open, and one item pops out after the delay
   private void open(ServerLevel level) {
     this.keepOpen = true;
+    this.popDelay = POP_DELAY_TICKS;
+    level.playSound(null, this.worldPosition, RoRSounds.CHEST_UNLOCK.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+  }
+
+  /** Pops the pending item right now, if there is one (the delay ran out, or the chest is being broken). */
+  public void popPendingItem(ServerLevel level) {
+    if (this.popDelay <= 0) {
+      return;
+    }
+    this.popDelay = 0;
+    this.setChanged();
     BlockPos pos = this.worldPosition;
-    level.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.6F, 0.9F);
+    // Rolled now, nothing is stored in advance
+    Item reward = ItemUtils.getSmallChestItem();
+    int tier = ItemUtils.getTier(reward);
+    level.playSound(null, pos, spawnSound(tier), SoundSource.BLOCKS, 1.0F, 1.0F);
     ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5,
-            new ItemStack(ItemUtils.getSmallChestItem()));
+            new ItemStack(reward));
     item.setDeltaMovement((level.random.nextDouble() - 0.5) * 0.1, 0.3, (level.random.nextDouble() - 0.5) * 0.1);
     level.addFreshEntity(item);
+    this.trackedItem = item;
+    this.trackingTicks = LAND_TRACKING_TICKS;
+  }
+
+  private static SoundEvent spawnSound(int tier) {
+    return switch (tier) {
+      case 3 -> RoRSounds.ITEM_SPAWN_TIER3.get();
+      case 2 -> RoRSounds.ITEM_SPAWN_TIER2.get();
+      default -> RoRSounds.ITEM_SPAWN_TIER1.get();
+    };
+  }
+
+  private static SoundEvent landSound(int tier) {
+    return switch (tier) {
+      case 3 -> RoRSounds.ITEM_LAND_TIER3.get();
+      case 2 -> RoRSounds.ITEM_LAND_TIER2.get();
+      default -> RoRSounds.ITEM_LAND_TIER1.get();
+    };
+  }
+
+  // Follows the popped item for a while: the first tick on the ground it plays its landing sound
+  private void trackLanding(ServerLevel level) {
+    ItemEntity item = this.trackedItem;
+    if (item == null) {
+      return;
+    }
+    if (item.isRemoved() || --this.trackingTicks <= 0) {
+      this.trackedItem = null;
+    } else if (item.onGround()) {
+      level.playSound(null, item.getX(), item.getY(), item.getZ(), landSound(ItemUtils.getTier(item.getItem().getItem())),
+              SoundSource.BLOCKS, 1.0F, 1.0F);
+      this.trackedItem = null;
+    }
+  }
+
+  @Override
+  public void setRemoved() {
+    super.setRemoved();
+    this.trackedItem = null;
   }
 
   private static float pitch(Level level) {
@@ -225,7 +289,7 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     }
   }
 
-  private void playLidSound(Level level, BlockPos pos, net.minecraft.sounds.SoundEvent sound) {
+  private void playLidSound(Level level, BlockPos pos, SoundEvent sound) {
     level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, SoundSource.BLOCKS, 0.5F,
             level.random.nextFloat() * 0.1F + 0.9F);
   }
@@ -234,8 +298,17 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     if (level.isClientSide) {
       chest.lidController.shouldBeOpen(chest.keepOpen || chest.clientOpeners > 0);
       chest.lidController.tickLid();
-    } else if (!chest.isSealed()) {
-      chest.openersCounter.recheckOpeners(level, pos, state);
+    } else if (level instanceof ServerLevel serverLevel) {
+      // The countdown ends in popPendingItem, which ignores a delay of 0 (nothing pending)
+      if (chest.popDelay > 1) {
+        chest.popDelay--;
+      } else if (chest.popDelay == 1) {
+        chest.popPendingItem(serverLevel);
+      }
+      chest.trackLanding(serverLevel);
+      if (!chest.isSealed()) {
+        chest.openersCounter.recheckOpeners(level, pos, state);
+      }
     }
   }
 
@@ -280,6 +353,7 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     super.load(tag);
     this.price = tag.getInt("Price");
     this.keepOpen = tag.getBoolean("KeepOpen");
+    this.popDelay = tag.getInt("PopDelay");
     this.posed = tag.getBoolean("Posed");
     this.yaw = tag.getFloat("Yaw");
     this.tiltX = tag.getFloat("TiltX");
@@ -299,6 +373,10 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
     }
     if (this.keepOpen) {
       tag.putBoolean("KeepOpen", true);
+    }
+    // Server save only: the loot table copies just Price, and the client update tag leaves it out
+    if (this.popDelay > 0) {
+      tag.putInt("PopDelay", this.popDelay);
     }
     this.writePose(tag);
     if (!this.trySaveLootTable(tag)) {

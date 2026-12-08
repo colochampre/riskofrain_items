@@ -32,7 +32,7 @@ public class ItemUtils {
 
   private static final List<Item> commonItems = new ArrayList<>();
   private static final List<Item> uncommonItems = new ArrayList<>();
-  //private static final List<Item> legendaryItems = new ArrayList<>();
+  private static final List<Item> legendaryItems = new ArrayList<>();
 
   static {
     commonItems.add(RoRItems.BUSTLING_FUNGUS.get());
@@ -58,11 +58,18 @@ public class ItemUtils {
     return uncommonItems;
   }
 
-  /*
   public static List<Item> getLegendaryItems() {
-      return legendaryItems;
+    return legendaryItems;
   }
-  */
+
+  /** Rarity tier of a Risk of Rain item: 1 common, 2 uncommon, 3 legendary (unknown items count as common). */
+  public static int getTier(Item item) {
+    if (legendaryItems.contains(item)) {
+      return 3;
+    }
+    return uncommonItems.contains(item) ? 2 : 1;
+  }
+
   // Small chest chances: common 79%, uncommon 20%, legendary 1%
   public static Item getSmallChestItem() {
     Random random = new Random();
