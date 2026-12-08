@@ -4,24 +4,19 @@
     "subtitle": "Chat message",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/chat_message_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/chat_message_01"
       },
       {
-        "name": "riskofrain_items:interactive/chat_message_02",
-        "stream": true
+        "name": "riskofrain_items:interactive/chat_message_02"
       },
       {
-        "name": "riskofrain_items:interactive/chat_message_03",
-        "stream": true
+        "name": "riskofrain_items:interactive/chat_message_03"
       },
       {
-        "name": "riskofrain_items:interactive/chat_message_04",
-        "stream": true
+        "name": "riskofrain_items:interactive/chat_message_04"
       },
       {
-        "name": "riskofrain_items:interactive/chat_message_05",
-        "stream": true
+        "name": "riskofrain_items:interactive/chat_message_05"
       }
     ]
   },
@@ -30,20 +25,16 @@
     "subtitle": "Coin",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/coin_proc_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/coin_proc_01"
       },
       {
-        "name": "riskofrain_items:interactive/coin_proc_02",
-        "stream": true
+        "name": "riskofrain_items:interactive/coin_proc_02"
       },
       {
-        "name": "riskofrain_items:interactive/coin_proc_03",
-        "stream": true
+        "name": "riskofrain_items:interactive/coin_proc_03"
       },
       {
-        "name": "riskofrain_items:interactive/coin_proc_04",
-        "stream": true
+        "name": "riskofrain_items:interactive/coin_proc_04"
       }
     ]
   },
@@ -52,8 +43,7 @@
     "subtitle": "Insufficient founds",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/insufficient_founds_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/insufficient_founds_01"
       }
     ]
   },
@@ -62,8 +52,7 @@
     "subtitle": "Chest unlocks",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/chest_unlock_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/chest_unlock_01"
       }
     ]
   },
@@ -72,8 +61,7 @@
     "subtitle": "Item appears (Common)",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/item_spawn_tier1_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/item_spawn_tier1_01"
       }
     ]
   },
@@ -82,8 +70,7 @@
     "subtitle": "Item appears (Uncommon)",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/item_spawn_tier2_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/item_spawn_tier2_01"
       }
     ]
   },
@@ -92,8 +79,7 @@
     "subtitle": "Item appears (Legendary)",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/item_spawn_tier3_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/item_spawn_tier3_01"
       }
     ]
   },
@@ -102,8 +88,7 @@
     "subtitle": "Item lands (Common)",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/item_land_tier1_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/item_land_tier1_01"
       }
     ]
   },
@@ -112,8 +97,7 @@
     "subtitle": "Item lands (Uncommon)",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/item_land_tier2_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/item_land_tier2_01"
       }
     ]
   },
@@ -122,8 +106,7 @@
     "subtitle": "Item lands (Legendary)",
     "sounds": [
       {
-        "name": "riskofrain_items:interactive/item_land_tier3_01",
-        "stream": true
+        "name": "riskofrain_items:interactive/item_land_tier3_01"
       }
     ]
   },
@@ -132,8 +115,7 @@
     "subtitle": "Bustling Fungus proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/bustling_fungus/bustling_fungus_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/bustling_fungus/bustling_fungus_proc_01"
       }
     ]
   },
@@ -142,8 +124,7 @@
     "subtitle": "Bustling Fungus proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/bustling_fungus/bustling_fungus_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/bustling_fungus/bustling_fungus_proc_02"
       }
     ]
   },
@@ -152,12 +133,10 @@
     "subtitle": "Crowbar proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/crowbar/crowbar_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/crowbar/crowbar_proc_01"
       },
       {
-        "name": "riskofrain_items:item/crowbar/crowbar_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/crowbar/crowbar_proc_02"
       }
     ]
   },
@@ -166,32 +145,25 @@
     "subtitle": "Gold gun proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_01",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_01"
       },
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_02",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_02"
       },
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_03",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_03"
       },
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_04",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_04"
       },
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_05",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_05"
       },
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_06",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_06"
       },
       {
-        "name": "riskofrain_items:item/gold_gun/goldgat_fire_07",
-        "stream": true
+        "name": "riskofrain_items:item/gold_gun/goldgat_fire_07"
       }
     ]
   },
@@ -200,28 +172,22 @@
     "subtitle": "Infusion proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/infusion/infusion_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/infusion/infusion_proc_01"
       },
       {
-        "name": "riskofrain_items:item/infusion/infusion_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/infusion/infusion_proc_02"
       },
       {
-        "name": "riskofrain_items:item/infusion/infusion_proc_03",
-        "stream": true
+        "name": "riskofrain_items:item/infusion/infusion_proc_03"
       },
       {
-        "name": "riskofrain_items:item/infusion/infusion_proc_04",
-        "stream": true
+        "name": "riskofrain_items:item/infusion/infusion_proc_04"
       },
       {
-        "name": "riskofrain_items:item/infusion/infusion_proc_05",
-        "stream": true
+        "name": "riskofrain_items:item/infusion/infusion_proc_05"
       },
       {
-        "name": "riskofrain_items:item/infusion/infusion_proc_06",
-        "stream": true
+        "name": "riskofrain_items:item/infusion/infusion_proc_06"
       }
     ]
   },
@@ -230,20 +196,16 @@
     "subtitle": "Lens crit proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_01"
       },
       {
-        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_02"
       },
       {
-        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_03",
-        "stream": true
+        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_03"
       },
       {
-        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_04",
-        "stream": true
+        "name": "riskofrain_items:item/lens_makers_glasses/lens_crit_proc_04"
       }
     ]
   },
@@ -251,16 +213,13 @@
     "subtitle": "Repulsion armor plate proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/repulsion_armor_plate/repulsion_armor_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/repulsion_armor_plate/repulsion_armor_proc_01"
       },
       {
-        "name": "riskofrain_items:item/repulsion_armor_plate/repulsion_armor_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/repulsion_armor_plate/repulsion_armor_proc_02"
       },
       {
-        "name": "riskofrain_items:item/repulsion_armor_plate/repulsion_armor_proc_03",
-        "stream": true
+        "name": "riskofrain_items:item/repulsion_armor_plate/repulsion_armor_proc_03"
       }
     ]
   },
@@ -269,16 +228,13 @@
     "subtitle": "Rose buckler proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/rose_buckler/rose_buckler_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/rose_buckler/rose_buckler_proc_01"
       },
       {
-        "name": "riskofrain_items:item/rose_buckler/rose_buckler_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/rose_buckler/rose_buckler_proc_02"
       },
       {
-        "name": "riskofrain_items:item/rose_buckler/rose_buckler_proc_03",
-        "stream": true
+        "name": "riskofrain_items:item/rose_buckler/rose_buckler_proc_03"
       }
     ]
   },
@@ -287,16 +243,13 @@
     "subtitle": "Tougher Times proc",
     "sounds": [
       {
-        "name": "riskofrain_items:item/tougher_times/tougher_times_proc_01",
-        "stream": true
+        "name": "riskofrain_items:item/tougher_times/tougher_times_proc_01"
       },
       {
-        "name": "riskofrain_items:item/tougher_times/tougher_times_proc_02",
-        "stream": true
+        "name": "riskofrain_items:item/tougher_times/tougher_times_proc_02"
       },
       {
-        "name": "riskofrain_items:item/tougher_times/tougher_times_proc_03",
-        "stream": true
+        "name": "riskofrain_items:item/tougher_times/tougher_times_proc_03"
       }
     ]
   }
