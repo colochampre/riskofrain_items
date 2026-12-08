@@ -33,9 +33,9 @@ Out of scope (user, 2026-12-08): no crafting recipe, ever: chests are only found
 - [x] T5 S6: random pose at generation, rendered by the renderer, lower box for half-buried chests, upright when placed by a player.
 - [x] T6 S7: configured and placed features for surface and caves, added on both loaders.
 - [x] T7 S9: changelog and lang.
-- [ ] T8: build and both dedicated servers. Done: build, world generation (surface and caves) and boot on Forge and Fabric (L2). Pending: paying lowers the price and opens it, breaking keeps the price (needs a player, so the in-game test).
+- [x] T8: build and both dedicated servers: build, world generation (surface and caves) and boot on Forge and Fabric (L2). Paying, opening and breaking need a player and were covered by T10 (L4).
 - [ ] T9: fresh review.
-- [ ] T10: user in-game test on Fabric and Forge.
+- [x] T10: user in-game test on Fabric and Forge (L4).
 
 Risk: item 6 (no automated tests), plus rendering and world generation, which only the in-game test can confirm.
 
@@ -103,3 +103,9 @@ This slice (commit `feat: add unlock, item spawn and item land sounds to the sma
 - `./gradlew build` passes.
 
 For the in-game test, check: timing of the pop against the unlock sound (tune `POP_DELAY_TICKS`), the spawn and landing sounds for common and uncommon, breaking the chest within the second after paying (item pops, sound plays once), saving and quitting during that second (item still pops after loading), the landing sound when the item falls on a slope or is picked up before landing (no sound).
+- L4 (2026-12-08) T10 and the tuning that followed, all from the user's in-game tests on Forge and Fabric, every check passed:
+  - The half-buried render sink went 5, 4, then 3 pixels (`33dc600`); the posed hitbox is unchanged.
+  - Some `chest_unlock` sounds were cut when opening several chests quickly: every sound in `sounds.json` (47) was `"stream": true`, and Minecraft plays at most 8 streamed sounds at once and drops the rest. All are short (longest 4.73 s), so the flag was removed (`67afcb8`). riskofrain_mobs has the same issue (backlog 3e).
+  - Item icon (`f32e6c9`): inventories show the chest isometric like the vanilla chest (`gui` rotation `[30, 225, 0]`, scale 0.625 in `models/item/small_chest.json`). The creative tab icon is a stack tagged `RoRTabIcon`; the `riskofrain_items:tab_icon` item property switches it to `small_chest_tab_icon.json`, front-on with `gui_light: front`, since the side GUI light left the front face dark.
+  - The inventory lid uses the shulker box open and close sounds (`0533a74`), and the lid opens to 78 degrees instead of 90 (`LID_OPEN_DEGREES`, `7f74e2a`).
+  - The new `VANILLA_CHEST_LOOT` setting: with it off, the user found no Risk of Rain items in vanilla structure chests.
