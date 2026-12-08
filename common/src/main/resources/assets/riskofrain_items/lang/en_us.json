@@ -84,6 +84,8 @@
   "item.riskofrain_items.ukulele.tooltip_1": "...and his music was electric.",
 
   "text.autoconfig.riskofrain_items.title": "Risk of Rain Items Config",
+  "text.autoconfig.riskofrain_items.option.VANILLA_CHEST_LOOT": "Risk of Rain Items in Vanilla Chests",
+  "text.autoconfig.riskofrain_items.option.VANILLA_CHEST_LOOT.@Tooltip": "Vanilla structure chests (dungeons, temples, shipwrecks...) can hold Risk of Rain items. Turn it off to find them only in Small Chests. Applies when you join a world or run /reload.",
   "text.autoconfig.riskofrain_items.option.VANILLA_HOSTILE_MOBS_PICK_UP": "Vanilla Hostile Mobs Pick Up Items",
   "text.autoconfig.riskofrain_items.option.VANILLA_HOSTILE_MOBS_PICK_UP.@Tooltip": "Vanilla hostile mobs pick up Risk of Rain items from the ground and gain their passive effects. Carried items drop on death.",
   "text.autoconfig.riskofrain_items.option.PETS_PICK_UP": "Pets Pick Up Items",

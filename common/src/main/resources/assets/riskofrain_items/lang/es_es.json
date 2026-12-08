@@ -84,6 +84,8 @@
   "item.riskofrain_items.ukulele.tooltip_1": "...y su musica era electrica.",
 
   "text.autoconfig.riskofrain_items.title": "Configuración de Risk of Rain Items",
+  "text.autoconfig.riskofrain_items.option.VANILLA_CHEST_LOOT": "Objetos de Risk of Rain en Cofres Vanilla",
+  "text.autoconfig.riskofrain_items.option.VANILLA_CHEST_LOOT.@Tooltip": "Los cofres de las estructuras vanilla (mazmorras, templos, naufragios...) pueden contener objetos de Risk of Rain. Desactívalo para encontrarlos solo en los cofres pequeños. Se aplica al entrar a un mundo o con /reload.",
   "text.autoconfig.riskofrain_items.option.VANILLA_HOSTILE_MOBS_PICK_UP": "Los Mobs Hostiles de Vanilla Recogen Objetos",
   "text.autoconfig.riskofrain_items.option.VANILLA_HOSTILE_MOBS_PICK_UP.@Tooltip": "Los mobs hostiles de vanilla recogen objetos de Risk of Rain del suelo y obtienen sus efectos pasivos. Los objetos que llevan se sueltan al morir.",
   "text.autoconfig.riskofrain_items.option.PETS_PICK_UP": "Las Mascotas Recogen Objetos",
