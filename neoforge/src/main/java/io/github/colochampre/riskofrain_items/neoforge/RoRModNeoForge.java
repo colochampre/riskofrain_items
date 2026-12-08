@@ -1,37 +1,34 @@
-package io.github.colochampre.riskofrain_items.forge;
+package io.github.colochampre.riskofrain_items.neoforge;
 
-import dev.architectury.platform.forge.EventBuses;
 import io.github.colochampre.riskofrain_items.RoRMod;
 import io.github.colochampre.riskofrain_items.carrier.CarrierSync;
 import io.github.colochampre.riskofrain_items.client.GoatHoofFov;
-import io.github.colochampre.riskofrain_items.forge.config.ForgeConfigIntegration;
+import io.github.colochampre.riskofrain_items.neoforge.config.NeoForgeConfigIntegration;
 import io.github.colochampre.riskofrain_items.events.ModEvents;
 import io.github.colochampre.riskofrain_items.events.PassiveItemEffects;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ComputeFovModifierEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 @Mod(RoRMod.MOD_ID)
-public final class RoRModForge {
-  public RoRModForge() {
-    // Submit our event bus to let Architectury API register our content on the right time.
-    EventBuses.registerModEventBus(RoRMod.MOD_ID, FMLJavaModLoadingContext.get().getModEventBus());
+public final class RoRModNeoForge {
+  public RoRModNeoForge() {
+    // Architectury finds the mod event bus on its own on NeoForge, so there is no EventBuses call.
     // Run our common setup.
     RoRMod.init();
 
-    MinecraftForge.EVENT_BUS.addListener(RoRModForge::onLivingDamage);
-    MinecraftForge.EVENT_BUS.addListener(RoRModForge::onLivingTick);
-    MinecraftForge.EVENT_BUS.addListener(RoRModForge::onStartTracking);
+    NeoForge.EVENT_BUS.addListener(RoRModNeoForge::onLivingDamage);
+    NeoForge.EVENT_BUS.addListener(RoRModNeoForge::onLivingTick);
+    NeoForge.EVENT_BUS.addListener(RoRModNeoForge::onStartTracking);
     if (FMLEnvironment.dist == Dist.CLIENT) {
-      MinecraftForge.EVENT_BUS.addListener(RoRModForge::onComputeFov);
-      ForgeConfigIntegration.register();
+      NeoForge.EVENT_BUS.addListener(RoRModNeoForge::onComputeFov);
+      NeoForgeConfigIntegration.register();
     }
   }
 
