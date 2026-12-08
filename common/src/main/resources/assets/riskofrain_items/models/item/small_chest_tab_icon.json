@@ -1,0 +1,4 @@
+{
+  "parent": "riskofrain_items:block/small_chest",
+  "gui_light": "front"
+}

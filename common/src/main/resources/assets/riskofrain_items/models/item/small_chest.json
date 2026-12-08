@@ -1,3 +1,16 @@
 {
-  "parent": "riskofrain_items:block/small_chest"
+  "parent": "riskofrain_items:block/small_chest",
+  "display": {
+    "gui": {
+      "rotation": [30, 225, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.625, 0.625, 0.625]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {"riskofrain_items:tab_icon": 1},
+      "model": "riskofrain_items:item/small_chest_tab_icon"
+    }
+  ]
 }
