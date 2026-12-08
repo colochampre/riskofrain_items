@@ -48,7 +48,7 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
   public static final int WORLD_PRICE = 36;
   public static final float MAX_TILT = 15.0F;
   // Render only: the posed box in SmallChestBlock keeps its own height
-  public static final float SINK_PIXELS = 4.0F;
+  public static final float SINK_PIXELS = 3.0F;
   // The unlock sound has an opening and then an ejection: the item pops out this many ticks after the last payment
   public static final int POP_DELAY_TICKS = 20;
   // How long the chest follows its popped item, waiting for it to land
