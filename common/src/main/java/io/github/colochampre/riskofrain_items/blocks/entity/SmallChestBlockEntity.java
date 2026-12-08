@@ -84,12 +84,12 @@ public class SmallChestBlockEntity extends RandomizableContainerBlockEntity {
   private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
     @Override
     protected void onOpen(Level level, BlockPos pos, BlockState state) {
-      playLidSound(level, pos, SoundEvents.CHEST_OPEN);
+      playLidSound(level, pos, SoundEvents.SHULKER_BOX_OPEN);
     }
 
     @Override
     protected void onClose(Level level, BlockPos pos, BlockState state) {
-      playLidSound(level, pos, SoundEvents.CHEST_CLOSE);
+      playLidSound(level, pos, SoundEvents.SHULKER_BOX_CLOSE);
     }
 
     @Override
